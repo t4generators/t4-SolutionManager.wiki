@@ -1,1 +1,34 @@
-Welcome to the t4-SolutionManager wiki!
+
+##
+Getting started
+
+
+Parsing solution
+
+Split the generation in many files
+
+<#@ template debug="false" hostspecific="true" language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ output extension=".txt" #>
+<#@ include file="..\..\..\VisualStudio.ParsingSolution\ParsingSolution.generated.t4" #>
+
+<# 
+
+    // initialize the split file manager. 
+    using(ManagerScope _manager = ScopeHelper.StartManager())
+    {  
+
+        // create a new file called 'test.generated.txt' located under the script T4.
+        using (_manager.NewFile("Test.txt"))
+        {
+
+            WriteLine("Test");
+
+        }
+
+    }
+
+ #>
